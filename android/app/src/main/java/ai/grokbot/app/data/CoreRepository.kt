@@ -73,4 +73,19 @@ class CoreRepository(val core: Core) {
         core.webSearch(endpointId, query)
 
     suspend fun exportState(): String = core.stateJson()
+
+    // --- Компьютер-агент (CDP / VNC / SSH) ---
+    suspend fun computerConnect(url: String) = core.computerConnect(url)
+
+    suspend fun computerNavigate(url: String) = core.computerNavigate(url)
+
+    suspend fun computerScreenshot() = core.computerScreenshot()
+
+    suspend fun computerClick(x: Double, y: Double) = core.computerClick(x, y)
+
+    suspend fun computerType(text: String) = core.computerType(text)
+
+    suspend fun computerVncHello(url: String) = core.computerVncHello(url)
+
+    suspend fun computerSshProbe(url: String) = core.computerSshProbe(url)
 }

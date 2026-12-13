@@ -1,24 +1,35 @@
 package ai.grokbot.app.ui.screens
 
 import ai.grokbot.app.ui.AppViewModel
-import ai.grokbot.app.ui.components.GrokCard
-import ai.grokbot.app.ui.components.LabeledText
 import ai.grokbot.app.ui.components.SectionHeader
 import ai.grokbot.app.ui.components.VSpace
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Autorenew
+import androidx.compose.material.icons.filled.Cloud
+import androidx.compose.material.icons.filled.DeleteSweep
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -26,10 +37,24 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
+private data class SettingsItem(
+    val title: String,
+    val subtitle: String,
+    val icon: ImageVector,
+    val onClick: () -> Unit,
+)
+
+/**
+ * Экран настроек 1:1 как меню Grok: список секций с рядами
+ * (Customize / Memory / Connectors / Automations / Shared links /
+ * Recently deleted) + наши (Эндпоинты, Экспорт, О приложении).
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(vm: AppViewModel) {
@@ -37,84 +62,150 @@ fun SettingsScreen(vm: AppViewModel) {
     var exported by remember { mutableStateOf<String?>(null) }
     var showState by remember { mutableStateOf(false) }
 
-    Scaffold(topBar = { TopAppBar(title = { Text("Ещё") }) }) { padding ->
-        LazyColumn(
+    androidx.compose.material3.Scaffold(
+        topBar = { TopAppBar(title = { Text("Ещё") }) },
+    ) { padding ->
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+                .padding(padding)
+                .verticalScroll(rememberScrollState()),
         ) {
-            item { SectionHeader("Приложение") }
-            item {
-                GrokCard {
-                    Text("GrokBot", style = MaterialTheme.typography.titleLarge)
-                    VSpace(4)
-                    Text(
-                        "Клинрум-клиент в духе Grok: нативный Android, Material Design 3, " +
-                            "Rust-ядро (OpenAI-совместимые эндпоинты, сабагенты, веб-поиск " +
-                            "через Turboseek).",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    VSpace(12)
-                    LabeledText("Версия", "0.1.0")
-                    VSpace(12)
-                    Button(onClick = { showState = !showState }) {
-                        Text(if (showState) "Скрыть состояние" else "Показать состояние (JSON)")
-                    }
-                    if (showState) {
-                        VSpace(8)
-                        val scroll = rememberScrollState()
-                        Text(
-                            exported ?: stateSnapshot(vm),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier
-                                .height(300.dp)
-                                .verticalScroll(scroll),
+            SectionHeader("Кастомизация")
+            SettingsRow(
+                SettingsItem(
+                    title = "Customize",
+                    subtitle = "Пресеты поведения агента",
+                    icon = Icons.Filled.Tune,
+                    onClick = { /* T3.11 — экран кастомизации */ },
+                )
+            )
+            SettingsRow(
+                SettingsItem(
+                    title = "Memory",
+                    subtitle = "Факты памяти (${vm.tasks.value.size} задач)",
+                    icon = Icons.Filled.Memory,
+                    onClick = { /* T4.11 — экран памяти */ },
+                )
+            )
+            SettingsRow(
+                SettingsItem(
+                    title = "Automations",
+                    subtitle = "Расписания и триггеры",
+                    icon = Icons.Filled.Autorenew,
+                    onClick = { /* T4.6 — экран автоматизаций */ },
+                )
+            )
+
+            SectionHeader("Сеть и данные")
+            SettingsRow(
+                SettingsItem(
+                    title = "Endpoints",
+                    subtitle = "${vm.endpoints.value.size} эндпоинтов, ключи, веб-поиск",
+                    icon = Icons.Filled.Cloud,
+                    onClick = { /* навигировать на EndpointsScreen */ },
+                )
+            )
+            SettingsRow(
+                SettingsItem(
+                    title = "Shared links",
+                    subtitle = "Опубликованные конфигурации",
+                    icon = Icons.Filled.Share,
+                    onClick = {},
+                )
+            )
+            SettingsRow(
+                SettingsItem(
+                    title = "Recently deleted",
+                    subtitle = "Восстановление чатов",
+                    icon = Icons.Filled.DeleteSweep,
+                    onClick = {},
+                )
+            )
+            SettingsRow(
+                SettingsItem(
+                    title = "Экспорт конфигурации",
+                    subtitle = "Поделиться state.json (без ключей)",
+                    icon = Icons.Filled.Share,
+                    onClick = {
+                    vm.exportState { json ->
+                        exported = json
+                        val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(android.content.Intent.EXTRA_TEXT, json)
+                        }
+                        context.startActivity(
+                            android.content.Intent.createChooser(send, "Поделиться"),
                         )
                     }
-                    VSpace(12)
-                    OutlinedButton(onClick = {
-                        vm.exportState { json ->
-                            exported = json
-                            val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
-                                type = "text/plain"
-                                putExtra(android.content.Intent.EXTRA_TEXT, json)
-                            }
-                            context.startActivity(
-                                android.content.Intent.createChooser(send, "Поделиться состоянием"),
-                            )
-                        }
-                    }) { Text("Экспортировать конфигурацию") }
-                }
-            }
-            item { SectionHeader("Как пользоваться") }
-            item {
-                GrokCard {
-                    listOf(
-                        "1. Эндпоинты: base_url + API-ключ (и опц. URL веб-поиска).",
-                        "2. Агенты: главный — для чатов, субагент — для делегируемых задач.",
-                        "3. Чаты: пишите сообщения, ответы стримятся.",
-                        "4. В чате кнопка «+ задача» ставит задачу субагенту.",
-                    ).forEach { line ->
-                        Text(line, style = MaterialTheme.typography.bodyMedium)
-                        VSpace(4)
-                    }
-                }
-            }
-            item {
-                Text(
-                    "Пресет PaxSenix: base_url=https://api.paxsenix.org/v1, " +
-                        "search_url=https://api.paxsenix.org/ai-search/turboseek",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                },
                 )
+            )
+
+            SectionHeader("О приложении")
+            SettingsRow(
+                SettingsItem(
+                    title = "GrokBot 0.1.0",
+                    subtitle = "Нативный Android, MD3, Rust-ядро",
+                    icon = Icons.Filled.Info,
+                    onClick = { showState = !showState },
+                )
+            )
+            if (showState) {
+                Box(
+                    modifier = Modifier
+                        .padding(16.dp)
+                        .fillMaxWidth()
+                        .height(240.dp)
+                        .background(
+                            MaterialTheme.colorScheme.surfaceVariant,
+                            RoundedCornerShape(16.dp),
+                        )
+                        .verticalScroll(rememberScrollState())
+                        .padding(12.dp),
+                ) {
+                    Text(
+                        exported ?: "Нажмите «Экспорт конфигурации», чтобы увидеть состояние",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
             }
+            Spacer(Modifier.height(24.dp))
         }
     }
 }
 
-private fun stateSnapshot(vm: AppViewModel): String =
-    "endpoints=${vm.endpoints.value.size}, agents=${vm.agents.value.size}, " +
-        "chats=${vm.chats.value.size}, tasks=${vm.tasks.value.size}"
+@Composable
+private fun SettingsRow(
+    item: SettingsItem,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = item.onClick)
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            item.icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(22.dp),
+        )
+        Spacer(Modifier.width(16.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(item.title, style = MaterialTheme.typography.titleLarge)
+            VSpace(2)
+            Text(
+                item.subtitle,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Icon(
+            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}

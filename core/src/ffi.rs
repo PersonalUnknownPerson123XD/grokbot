@@ -71,6 +71,30 @@ pub struct TaskInfo {
     pub created_at: String,
 }
 
+#[derive(uniffi::Record, Debug, Clone)]
+pub struct RoundMessageInfo {
+    pub id: String,
+    pub bot_id: String,
+    pub bot_name: String,
+    pub content: String,
+    pub step: u32,
+    pub created_at: String,
+}
+
+#[derive(uniffi::Record, Debug, Clone)]
+pub struct RoundInfo {
+    pub id: String,
+    pub chat_id: String,
+    pub topic: String,
+    pub participants: Vec<String>,
+    pub max_steps: u32,
+    /// "idle" | "running" | "paused" | "done" | "failed"
+    pub status: String,
+    pub stop_reason: Option<String>,
+    pub messages: Vec<RoundMessageInfo>,
+    pub created_at: String,
+}
+
 fn endpoint_info(e: &Endpoint) -> EndpointInfo {
     EndpointInfo {
         id: e.id.clone(),
@@ -130,6 +154,41 @@ fn task_info(t: &SubagentTask) -> TaskInfo {
     }
 }
 
+fn round_info(r: &crate::bot2bot::BotRound) -> RoundInfo {
+    RoundInfo {
+        id: r.id.clone(),
+        chat_id: r.chat_id.clone(),
+        topic: r.topic.clone(),
+        participants: r.participants.clone(),
+        max_steps: r.max_steps,
+        status: r.status.as_str().to_string(),
+        stop_reason: r.stop_reason.clone(),
+        messages: r
+            .messages
+            .iter()
+            .map(|m| RoundMessageInfo {
+                id: m.id.clone(),
+                bot_id: m.bot_id.clone(),
+                bot_name: m.bot_name.clone(),
+                content: m.content.clone(),
+                step: m.step,
+                created_at: m.created_at.to_rfc3339(),
+            })
+            .collect(),
+        created_at: r.created_at.to_rfc3339(),
+    }
+}
+
+fn cdp_of(
+    computer: &Arc<std::sync::Mutex<crate::computer::ComputerSessionStore>>,
+) -> CoreResult<Arc<crate::computer::CdpClient>, CoreError> {
+    let guard = computer.lock().unwrap();
+    guard
+        .cdp
+        .clone()
+        .ok_or_else(|| CoreError::Api("нет CDP-сессии".into()))
+}
+
 fn io_err(e: std::io::Error) -> CoreError {
     CoreError::Io(e.to_string())
 }
@@ -139,6 +198,8 @@ fn io_err(e: std::io::Error) -> CoreError {
 #[derive(uniffi::Object)]
 pub struct Core {
     store: Arc<Store>,
+    rounds: Arc<crate::bot2bot::RoundControls>,
+    computer: Arc<std::sync::Mutex<crate::computer::ComputerSessionStore>>,
 }
 
 #[uniffi::export]
@@ -147,7 +208,13 @@ impl Core {
     #[uniffi::constructor]
     pub fn new(files_dir: String) -> Arc<Self> {
         let store = Arc::new(Store::open_sync(files_dir).expect("state store"));
-        Arc::new(Self { store })
+        Arc::new(Self {
+            store,
+            rounds: Arc::new(crate::bot2bot::RoundControls::default()),
+            computer: Arc::new(std::sync::Mutex::new(
+                crate::computer::ComputerSessionStore::default(),
+            )),
+        })
     }
 
     /// Полный дамп состояния (для отладки/экспорта).
@@ -183,6 +250,8 @@ impl Core {
                     base_url: base_url.clone(),
                     api_key: api_key.clone(),
                     models: vec![],
+                    kinds: vec![crate::models::ModelKind::Text],
+                    default_models: Default::default(),
                     search_url: search_url.clone(),
                     enabled: true,
                 });
@@ -548,6 +617,132 @@ impl Core {
             .filter(|t| chat_id.as_ref().map(|c| &t.chat_id == c).unwrap_or(true))
             .map(task_info)
             .collect()
+    }
+
+    // ---------- Бот2бот (раннунды) ----------
+
+    pub async fn create_round(
+        &self,
+        chat_id: String,
+        topic: String,
+        bot_ids: Vec<String>,
+        max_steps: u32,
+        events: Box<dyn crate::bot2bot::RoundEvents>,
+    ) -> CoreResult<RoundInfo, CoreError> {
+        let state = self.store.state().await;
+        if state.find_chat(&chat_id).is_none() {
+            return Err(CoreError::NotFound(format!("chat {chat_id}")));
+        }
+        let ids: Vec<String> = bot_ids
+            .iter()
+            .filter(|id| state.find_agent(id).is_some())
+            .cloned()
+            .collect();
+        if ids.is_empty() {
+            return Err(CoreError::Api("нужно выбрать хотя бы одного бота".into()));
+        }
+        let id = crate::models::new_id();
+        let now = chrono::Utc::now();
+        self.store
+            .mutate(|s| {
+                s.rounds.push(crate::bot2bot::BotRound {
+                    id: id.clone(),
+                    chat_id: chat_id.clone(),
+                    topic: topic.clone(),
+                    participants: ids.clone(),
+                    max_steps,
+                    status: crate::bot2bot::RoundStatus::Idle,
+                    stop_reason: None,
+                    messages: vec![],
+                    created_at: now,
+                });
+            })
+            .await
+            .map_err(io_err)?;
+        crate::bot2bot::spawn_round(
+            self.store.clone(),
+            self.rounds.clone(),
+            id.clone(),
+            std::sync::Arc::from(events),
+        );
+        Ok(self
+            .store
+            .state()
+            .await
+            .rounds
+            .iter()
+            .find(|r| r.id == id)
+            .map(round_info)
+            .unwrap())
+    }
+
+    pub async fn pause_round(&self, round_id: String) -> CoreResult<(), CoreError> {
+        self.rounds.send(&round_id, crate::bot2bot::RoundCommand::Pause).await;
+        Ok(())
+    }
+
+    pub async fn resume_round(&self, round_id: String) -> CoreResult<(), CoreError> {
+        self.rounds.send(&round_id, crate::bot2bot::RoundCommand::Run).await;
+        Ok(())
+    }
+
+    pub async fn stop_round(&self, round_id: String) -> CoreResult<(), CoreError> {
+        self.rounds.send(&round_id, crate::bot2bot::RoundCommand::Stop).await;
+        Ok(())
+    }
+
+    pub async fn list_rounds(&self, chat_id: Option<String>) -> Vec<RoundInfo> {
+        self.store
+            .state()
+            .await
+            .rounds
+            .iter()
+            .filter(|r| chat_id.as_ref().map(|c| &r.chat_id == c).unwrap_or(true))
+            .map(round_info)
+            .collect()
+    }
+
+    // ---------- Компьютер-агент (CDP/VNC/SSH) ----------
+
+    /// Подключение к CDP-цели (ws://…). Возвращает статус-строку.
+    pub async fn computer_connect(&self, cdp_url: String) -> CoreResult<String, CoreError> {
+        let client = crate::computer::CdpClient::connect(&cdp_url).await?;
+        client.enable_page().await?;
+        {
+            let mut guard = self.computer.lock().unwrap();
+            guard.cdp = Some(client);
+        }
+        Ok(format!("cdp connected: {cdp_url}"))
+    }
+
+
+    pub async fn computer_navigate(&self, url: String) -> CoreResult<String, CoreError> {
+        let cdp = cdp_of(&self.computer)?;
+        cdp.navigate(&url).await?;
+        Ok(format!("navigated: {url}"))
+    }
+
+    pub async fn computer_screenshot(&self) -> CoreResult<String, CoreError> {
+        let cdp = cdp_of(&self.computer)?;
+        cdp.screenshot().await
+    }
+
+    pub async fn computer_click(&self, x: f64, y: f64) -> CoreResult<(), CoreError> {
+        let cdp = cdp_of(&self.computer)?;
+        cdp.click(x, y).await
+    }
+
+    pub async fn computer_type(&self, text: String) -> CoreResult<(), CoreError> {
+        let cdp = cdp_of(&self.computer)?;
+        cdp.type_text(&text).await
+    }
+
+    pub async fn computer_vnc_hello(&self, vnc_url: String) -> CoreResult<String, CoreError> {
+        crate::computer::vnc_hello(&vnc_url).await
+    }
+
+    pub async fn computer_ssh_probe(&self, ssh_url: String) -> CoreResult<String, CoreError> {
+        crate::computer::ssh_probe(&ssh_url).await
     }
 }
 

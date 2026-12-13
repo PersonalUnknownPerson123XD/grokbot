@@ -34,6 +34,9 @@ class AppViewModel(private val repo: CoreRepository) : ViewModel() {
     var activeChatId by mutableStateOf<String?>(null)
         private set
 
+    /** Доступ к репозиторию ядра для экранов, которым нужны suspend-методы. */
+    fun repoCore(): CoreRepository = repo
+
     companion object {
         fun factory(repo: CoreRepository): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {

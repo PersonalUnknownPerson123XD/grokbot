@@ -3,6 +3,8 @@
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 
+use crate::bot2bot::BotRound;
+
 /// Новый идентификатор сущности.
 pub fn new_id() -> String {
     // Короткий, читаемый в state.json id.
@@ -24,6 +26,43 @@ fn uuid_v4() -> String {
     format!("{}-{}-{}-{}", next(), next(), next(), next())
 }
 
+/// Тип модели (kind). Один эндпоинт может объявлять несколько kind'ов.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum ModelKind {
+    #[default]
+    Text,
+    Voice,
+    Image,
+    Video,
+    Embedding,
+    Computer,
+}
+
+impl ModelKind {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            ModelKind::Text => "text",
+            ModelKind::Voice => "voice",
+            ModelKind::Image => "image",
+            ModelKind::Video => "video",
+            ModelKind::Embedding => "embedding",
+            ModelKind::Computer => "computer",
+        }
+    }
+
+    pub fn from_str_opt(s: &str) -> Self {
+        match s {
+            "voice" => ModelKind::Voice,
+            "image" => ModelKind::Image,
+            "video" => ModelKind::Video,
+            "embedding" => ModelKind::Embedding,
+            "computer" => ModelKind::Computer,
+            _ => ModelKind::Text,
+        }
+    }
+}
+
 /// OpenAI-совместимый эндпойнт: базовый URL + API-ключ.
 /// Никакой авторизации по логину/паролю — только ключ.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -36,6 +75,12 @@ pub struct Endpoint {
     /// Ручной список id моделей (если провайдер не отдаёт `/models`).
     #[serde(default)]
     pub models: Vec<String>,
+    /// Kind'ы, которые поддерживает эндпоинт.
+    #[serde(default)]
+    pub kinds: Vec<ModelKind>,
+    /// Модель «по умолчанию» на каждый kind (kind → model).
+    #[serde(default)]
+    pub default_models: std::collections::BTreeMap<String, String>,
     /// URL веб-поиска (PaxSenix Turboseek), опционально.
     #[serde(default)]
     pub search_url: String,
@@ -43,11 +88,19 @@ pub struct Endpoint {
     pub enabled: bool,
 }
 
+impl Endpoint {
+    pub fn default_model_for(&self, kind: ModelKind) -> Option<&String> {
+        self.default_models.get(kind.as_str())
+    }
+}
+
 /// Ссылка на модель: конкретный эндпойнт + id модели на нём.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct ModelRef {
     pub endpoint_id: String,
     pub model: String,
+    #[serde(default)]
+    pub kind: ModelKind,
 }
 
 /// Роль агента: главный (общается с пользователем) или субагент (получает задачи).
@@ -162,6 +215,14 @@ pub struct AppState {
     pub chats: Vec<Chat>,
     #[serde(default)]
     pub tasks: Vec<SubagentTask>,
+    #[serde(default)]
+    pub rounds: Vec<BotRound>,
+}
+
+impl AppState {
+    pub fn find_round(&self, id: &str) -> Option<&BotRound> {
+        self.rounds.iter().find(|r| r.id == id)
+    }
 }
 
 impl AppState {
@@ -191,6 +252,7 @@ impl ModelRef {
         Self {
             endpoint_id: endpoint_id.into(),
             model: model.into(),
+            kind: crate::models::ModelKind::Text,
         }
     }
 }

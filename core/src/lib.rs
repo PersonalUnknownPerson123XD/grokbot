@@ -10,6 +10,8 @@
 
 uniffi::setup_scaffolding!();
 
+pub mod bot2bot;
+pub mod computer;
 pub mod models;
 pub mod net;
 pub mod orchestrator;

@@ -661,6 +661,15 @@ internal open class UniffiForeignFutureStructVoid(
 internal interface UniffiForeignFutureCompleteVoid : com.sun.jna.Callback {
     fun callback(`callbackData`: Long,`result`: UniffiForeignFutureStructVoid.UniffiByValue,)
 }
+internal interface UniffiCallbackInterfaceRoundEventsMethod0 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`roundId`: RustBuffer.ByValue,`botId`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceRoundEventsMethod1 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`roundId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceRoundEventsMethod2 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`roundId`: RustBuffer.ByValue,`message`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
 internal interface UniffiCallbackInterfaceStreamListenerMethod0 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`text`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
@@ -678,6 +687,28 @@ internal interface UniffiCallbackInterfaceTaskEventsMethod1 : com.sun.jna.Callba
 }
 internal interface UniffiCallbackInterfaceTaskEventsMethod2 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`taskId`: RustBuffer.ByValue,`message`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+@Structure.FieldOrder("onRoundDelta", "onRoundDone", "onRoundError", "uniffiFree")
+internal open class UniffiVTableCallbackInterfaceRoundEvents(
+    @JvmField internal var `onRoundDelta`: UniffiCallbackInterfaceRoundEventsMethod0? = null,
+    @JvmField internal var `onRoundDone`: UniffiCallbackInterfaceRoundEventsMethod1? = null,
+    @JvmField internal var `onRoundError`: UniffiCallbackInterfaceRoundEventsMethod2? = null,
+    @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
+) : Structure() {
+    class UniffiByValue(
+        `onRoundDelta`: UniffiCallbackInterfaceRoundEventsMethod0? = null,
+        `onRoundDone`: UniffiCallbackInterfaceRoundEventsMethod1? = null,
+        `onRoundError`: UniffiCallbackInterfaceRoundEventsMethod2? = null,
+        `uniffiFree`: UniffiCallbackInterfaceFree? = null,
+    ): UniffiVTableCallbackInterfaceRoundEvents(`onRoundDelta`,`onRoundDone`,`onRoundError`,`uniffiFree`,), Structure.ByValue
+
+   internal fun uniffiSetValue(other: UniffiVTableCallbackInterfaceRoundEvents) {
+        `onRoundDelta` = other.`onRoundDelta`
+        `onRoundDone` = other.`onRoundDone`
+        `onRoundError` = other.`onRoundError`
+        `uniffiFree` = other.`uniffiFree`
+    }
+
 }
 @Structure.FieldOrder("onDelta", "onDone", "onError", "uniffiFree")
 internal open class UniffiVTableCallbackInterfaceStreamListener(
@@ -829,6 +860,34 @@ internal open class UniffiVTableCallbackInterfaceTaskEvents(
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // For large crates we prevent `MethodTooLargeException` (see #2340)
 // N.B. the name of the extension is very misleading, since it is 
 // rather `InterfaceTooLargeException`, caused by too many methods 
@@ -848,7 +907,23 @@ internal interface IntegrityCheckingUniffiLib : Library {
 ): Short
 fun uniffi_grokbot_core_checksum_method_core_add_endpoint(
 ): Short
+fun uniffi_grokbot_core_checksum_method_core_computer_click(
+): Short
+fun uniffi_grokbot_core_checksum_method_core_computer_connect(
+): Short
+fun uniffi_grokbot_core_checksum_method_core_computer_navigate(
+): Short
+fun uniffi_grokbot_core_checksum_method_core_computer_screenshot(
+): Short
+fun uniffi_grokbot_core_checksum_method_core_computer_ssh_probe(
+): Short
+fun uniffi_grokbot_core_checksum_method_core_computer_type(
+): Short
+fun uniffi_grokbot_core_checksum_method_core_computer_vnc_hello(
+): Short
 fun uniffi_grokbot_core_checksum_method_core_create_chat(
+): Short
+fun uniffi_grokbot_core_checksum_method_core_create_round(
 ): Short
 fun uniffi_grokbot_core_checksum_method_core_create_task(
 ): Short
@@ -866,13 +941,21 @@ fun uniffi_grokbot_core_checksum_method_core_list_endpoints(
 ): Short
 fun uniffi_grokbot_core_checksum_method_core_list_models(
 ): Short
+fun uniffi_grokbot_core_checksum_method_core_list_rounds(
+): Short
 fun uniffi_grokbot_core_checksum_method_core_list_tasks(
+): Short
+fun uniffi_grokbot_core_checksum_method_core_pause_round(
+): Short
+fun uniffi_grokbot_core_checksum_method_core_resume_round(
 ): Short
 fun uniffi_grokbot_core_checksum_method_core_send_message(
 ): Short
 fun uniffi_grokbot_core_checksum_method_core_set_models(
 ): Short
 fun uniffi_grokbot_core_checksum_method_core_state_json(
+): Short
+fun uniffi_grokbot_core_checksum_method_core_stop_round(
 ): Short
 fun uniffi_grokbot_core_checksum_method_core_update_agent(
 ): Short
@@ -881,6 +964,12 @@ fun uniffi_grokbot_core_checksum_method_core_update_endpoint(
 fun uniffi_grokbot_core_checksum_method_core_web_search(
 ): Short
 fun uniffi_grokbot_core_checksum_constructor_core_new(
+): Short
+fun uniffi_grokbot_core_checksum_method_roundevents_on_round_delta(
+): Short
+fun uniffi_grokbot_core_checksum_method_roundevents_on_round_done(
+): Short
+fun uniffi_grokbot_core_checksum_method_roundevents_on_round_error(
 ): Short
 fun uniffi_grokbot_core_checksum_method_streamlistener_on_delta(
 ): Short
@@ -932,6 +1021,7 @@ internal interface UniffiLib : Library {
             val lib = loadIndirect<UniffiLib>(componentName)
             // No need to check the contract version and checksums, since 
             // we already did that with `IntegrityCheckingUniffiLib` above.
+            uniffiCallbackInterfaceRoundEvents.register(lib)
             uniffiCallbackInterfaceStreamListener.register(lib)
             uniffiCallbackInterfaceTaskEvents.register(lib)
             // Loading of library with integrity check done.
@@ -955,7 +1045,23 @@ fun uniffi_grokbot_core_fn_method_core_add_agent(`ptr`: Pointer,`name`: RustBuff
 ): Long
 fun uniffi_grokbot_core_fn_method_core_add_endpoint(`ptr`: Pointer,`name`: RustBuffer.ByValue,`baseUrl`: RustBuffer.ByValue,`apiKey`: RustBuffer.ByValue,`searchUrl`: RustBuffer.ByValue,
 ): Long
+fun uniffi_grokbot_core_fn_method_core_computer_click(`ptr`: Pointer,`x`: Double,`y`: Double,
+): Long
+fun uniffi_grokbot_core_fn_method_core_computer_connect(`ptr`: Pointer,`cdpUrl`: RustBuffer.ByValue,
+): Long
+fun uniffi_grokbot_core_fn_method_core_computer_navigate(`ptr`: Pointer,`url`: RustBuffer.ByValue,
+): Long
+fun uniffi_grokbot_core_fn_method_core_computer_screenshot(`ptr`: Pointer,
+): Long
+fun uniffi_grokbot_core_fn_method_core_computer_ssh_probe(`ptr`: Pointer,`sshUrl`: RustBuffer.ByValue,
+): Long
+fun uniffi_grokbot_core_fn_method_core_computer_type(`ptr`: Pointer,`text`: RustBuffer.ByValue,
+): Long
+fun uniffi_grokbot_core_fn_method_core_computer_vnc_hello(`ptr`: Pointer,`vncUrl`: RustBuffer.ByValue,
+): Long
 fun uniffi_grokbot_core_fn_method_core_create_chat(`ptr`: Pointer,`title`: RustBuffer.ByValue,`agentId`: RustBuffer.ByValue,
+): Long
+fun uniffi_grokbot_core_fn_method_core_create_round(`ptr`: Pointer,`chatId`: RustBuffer.ByValue,`topic`: RustBuffer.ByValue,`botIds`: RustBuffer.ByValue,`maxSteps`: Int,`events`: Long,
 ): Long
 fun uniffi_grokbot_core_fn_method_core_create_task(`ptr`: Pointer,`chatId`: RustBuffer.ByValue,`agentId`: RustBuffer.ByValue,`prompt`: RustBuffer.ByValue,`events`: Long,
 ): Long
@@ -973,7 +1079,13 @@ fun uniffi_grokbot_core_fn_method_core_list_endpoints(`ptr`: Pointer,
 ): Long
 fun uniffi_grokbot_core_fn_method_core_list_models(`ptr`: Pointer,`endpointId`: RustBuffer.ByValue,
 ): Long
+fun uniffi_grokbot_core_fn_method_core_list_rounds(`ptr`: Pointer,`chatId`: RustBuffer.ByValue,
+): Long
 fun uniffi_grokbot_core_fn_method_core_list_tasks(`ptr`: Pointer,`chatId`: RustBuffer.ByValue,
+): Long
+fun uniffi_grokbot_core_fn_method_core_pause_round(`ptr`: Pointer,`roundId`: RustBuffer.ByValue,
+): Long
+fun uniffi_grokbot_core_fn_method_core_resume_round(`ptr`: Pointer,`roundId`: RustBuffer.ByValue,
 ): Long
 fun uniffi_grokbot_core_fn_method_core_send_message(`ptr`: Pointer,`chatId`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`listener`: Long,
 ): Long
@@ -981,12 +1093,16 @@ fun uniffi_grokbot_core_fn_method_core_set_models(`ptr`: Pointer,`endpointId`: R
 ): Long
 fun uniffi_grokbot_core_fn_method_core_state_json(`ptr`: Pointer,
 ): Long
+fun uniffi_grokbot_core_fn_method_core_stop_round(`ptr`: Pointer,`roundId`: RustBuffer.ByValue,
+): Long
 fun uniffi_grokbot_core_fn_method_core_update_agent(`ptr`: Pointer,`id`: RustBuffer.ByValue,`name`: RustBuffer.ByValue,`systemPrompt`: RustBuffer.ByValue,`endpointId`: RustBuffer.ByValue,`model`: RustBuffer.ByValue,`temperature`: Float,`role`: RustBuffer.ByValue,`useWebSearch`: Byte,
 ): Long
 fun uniffi_grokbot_core_fn_method_core_update_endpoint(`ptr`: Pointer,`id`: RustBuffer.ByValue,`name`: RustBuffer.ByValue,`baseUrl`: RustBuffer.ByValue,`apiKey`: RustBuffer.ByValue,`searchUrl`: RustBuffer.ByValue,`enabled`: Byte,
 ): Long
 fun uniffi_grokbot_core_fn_method_core_web_search(`ptr`: Pointer,`endpointId`: RustBuffer.ByValue,`query`: RustBuffer.ByValue,
 ): Long
+fun uniffi_grokbot_core_fn_init_callback_vtable_roundevents(`vtable`: UniffiVTableCallbackInterfaceRoundEvents,
+): Unit
 fun uniffi_grokbot_core_fn_init_callback_vtable_streamlistener(`vtable`: UniffiVTableCallbackInterfaceStreamListener,
 ): Unit
 fun uniffi_grokbot_core_fn_init_callback_vtable_taskevents(`vtable`: UniffiVTableCallbackInterfaceTaskEvents,
@@ -1123,7 +1239,31 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if (lib.uniffi_grokbot_core_checksum_method_core_add_endpoint() != 57235.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if (lib.uniffi_grokbot_core_checksum_method_core_computer_click() != 6964.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_grokbot_core_checksum_method_core_computer_connect() != 57251.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_grokbot_core_checksum_method_core_computer_navigate() != 46422.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_grokbot_core_checksum_method_core_computer_screenshot() != 29844.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_grokbot_core_checksum_method_core_computer_ssh_probe() != 40758.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_grokbot_core_checksum_method_core_computer_type() != 12700.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_grokbot_core_checksum_method_core_computer_vnc_hello() != 27076.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if (lib.uniffi_grokbot_core_checksum_method_core_create_chat() != 54233.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_grokbot_core_checksum_method_core_create_round() != 9067.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_grokbot_core_checksum_method_core_create_task() != 631.toShort()) {
@@ -1150,7 +1290,16 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if (lib.uniffi_grokbot_core_checksum_method_core_list_models() != 2113.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if (lib.uniffi_grokbot_core_checksum_method_core_list_rounds() != 10894.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if (lib.uniffi_grokbot_core_checksum_method_core_list_tasks() != 12023.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_grokbot_core_checksum_method_core_pause_round() != 61866.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_grokbot_core_checksum_method_core_resume_round() != 59089.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_grokbot_core_checksum_method_core_send_message() != 47909.toShort()) {
@@ -1160,6 +1309,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_grokbot_core_checksum_method_core_state_json() != 64568.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_grokbot_core_checksum_method_core_stop_round() != 13994.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_grokbot_core_checksum_method_core_update_agent() != 28786.toShort()) {
@@ -1172,6 +1324,15 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_grokbot_core_checksum_constructor_core_new() != 16220.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_grokbot_core_checksum_method_roundevents_on_round_delta() != 20108.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_grokbot_core_checksum_method_roundevents_on_round_done() != 8530.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_grokbot_core_checksum_method_roundevents_on_round_error() != 34709.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_grokbot_core_checksum_method_streamlistener_on_delta() != 8924.toShort()) {
@@ -1409,6 +1570,29 @@ private class JavaLangRefCleanable(
 /**
  * @suppress
  */
+public object FfiConverterUInt: FfiConverter<UInt, Int> {
+    override fun lift(value: Int): UInt {
+        return value.toUInt()
+    }
+
+    override fun read(buf: ByteBuffer): UInt {
+        return lift(buf.getInt())
+    }
+
+    override fun lower(value: UInt): Int {
+        return value.toInt()
+    }
+
+    override fun allocationSize(value: UInt) = 4UL
+
+    override fun write(value: UInt, buf: ByteBuffer) {
+        buf.putInt(value.toInt())
+    }
+}
+
+/**
+ * @suppress
+ */
 public object FfiConverterFloat: FfiConverter<Float, Float> {
     override fun lift(value: Float): Float {
         return value
@@ -1426,6 +1610,29 @@ public object FfiConverterFloat: FfiConverter<Float, Float> {
 
     override fun write(value: Float, buf: ByteBuffer) {
         buf.putFloat(value)
+    }
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterDouble: FfiConverter<Double, Double> {
+    override fun lift(value: Double): Double {
+        return value
+    }
+
+    override fun read(buf: ByteBuffer): Double {
+        return buf.getDouble()
+    }
+
+    override fun lower(value: Double): Double {
+        return value
+    }
+
+    override fun allocationSize(value: Double) = 8UL
+
+    override fun write(value: Double, buf: ByteBuffer) {
+        buf.putDouble(value)
     }
 }
 
@@ -1614,7 +1821,26 @@ public interface CoreInterface {
     
     suspend fun `addEndpoint`(`name`: kotlin.String, `baseUrl`: kotlin.String, `apiKey`: kotlin.String, `searchUrl`: kotlin.String): EndpointInfo
     
+    suspend fun `computerClick`(`x`: kotlin.Double, `y`: kotlin.Double)
+    
+    /**
+     * Подключение к CDP-цели (ws://…). Возвращает статус-строку.
+     */
+    suspend fun `computerConnect`(`cdpUrl`: kotlin.String): kotlin.String
+    
+    suspend fun `computerNavigate`(`url`: kotlin.String): kotlin.String
+    
+    suspend fun `computerScreenshot`(): kotlin.String
+    
+    suspend fun `computerSshProbe`(`sshUrl`: kotlin.String): kotlin.String
+    
+    suspend fun `computerType`(`text`: kotlin.String)
+    
+    suspend fun `computerVncHello`(`vncUrl`: kotlin.String): kotlin.String
+    
     suspend fun `createChat`(`title`: kotlin.String, `agentId`: kotlin.String): ChatInfo
+    
+    suspend fun `createRound`(`chatId`: kotlin.String, `topic`: kotlin.String, `botIds`: List<kotlin.String>, `maxSteps`: kotlin.UInt, `events`: RoundEvents): RoundInfo
     
     /**
      * Создаёт задачу для субагента и запускает её в фоне.
@@ -1638,7 +1864,13 @@ public interface CoreInterface {
      */
     suspend fun `listModels`(`endpointId`: kotlin.String): List<kotlin.String>
     
+    suspend fun `listRounds`(`chatId`: kotlin.String?): List<RoundInfo>
+    
     suspend fun `listTasks`(`chatId`: kotlin.String?): List<TaskInfo>
+    
+    suspend fun `pauseRound`(`roundId`: kotlin.String)
+    
+    suspend fun `resumeRound`(`roundId`: kotlin.String)
     
     /**
      * Отправляет сообщение в чат и стримит ответ модели в `listener`.
@@ -1655,6 +1887,8 @@ public interface CoreInterface {
      * Полный дамп состояния (для отладки/экспорта).
      */
     suspend fun `stateJson`(): kotlin.String
+    
+    suspend fun `stopRound`(`roundId`: kotlin.String)
     
     suspend fun `updateAgent`(`id`: kotlin.String, `name`: kotlin.String, `systemPrompt`: kotlin.String, `endpointId`: kotlin.String, `model`: kotlin.String, `temperature`: kotlin.Float, `role`: kotlin.String, `useWebSearch`: kotlin.Boolean)
     
@@ -1805,6 +2039,158 @@ open class Core: Disposable, AutoCloseable, CoreInterface
     
     @Throws(CoreException::class)
     @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `computerClick`(`x`: kotlin.Double, `y`: kotlin.Double) {
+        return uniffiRustCallAsync(
+        callWithPointer { thisPtr ->
+            UniffiLib.INSTANCE.uniffi_grokbot_core_fn_method_core_computer_click(
+                thisPtr,
+                FfiConverterDouble.lower(`x`),FfiConverterDouble.lower(`y`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_poll_void(future, callback, continuation) },
+        { future, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_complete_void(future, continuation) },
+        { future -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_free_void(future) },
+        // lift function
+        { Unit },
+        
+        // Error FFI converter
+        CoreException.ErrorHandler,
+    )
+    }
+
+    
+    /**
+     * Подключение к CDP-цели (ws://…). Возвращает статус-строку.
+     */
+    @Throws(CoreException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `computerConnect`(`cdpUrl`: kotlin.String) : kotlin.String {
+        return uniffiRustCallAsync(
+        callWithPointer { thisPtr ->
+            UniffiLib.INSTANCE.uniffi_grokbot_core_fn_method_core_computer_connect(
+                thisPtr,
+                FfiConverterString.lower(`cdpUrl`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterString.lift(it) },
+        // Error FFI converter
+        CoreException.ErrorHandler,
+    )
+    }
+
+    
+    @Throws(CoreException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `computerNavigate`(`url`: kotlin.String) : kotlin.String {
+        return uniffiRustCallAsync(
+        callWithPointer { thisPtr ->
+            UniffiLib.INSTANCE.uniffi_grokbot_core_fn_method_core_computer_navigate(
+                thisPtr,
+                FfiConverterString.lower(`url`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterString.lift(it) },
+        // Error FFI converter
+        CoreException.ErrorHandler,
+    )
+    }
+
+    
+    @Throws(CoreException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `computerScreenshot`() : kotlin.String {
+        return uniffiRustCallAsync(
+        callWithPointer { thisPtr ->
+            UniffiLib.INSTANCE.uniffi_grokbot_core_fn_method_core_computer_screenshot(
+                thisPtr,
+                
+            )
+        },
+        { future, callback, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterString.lift(it) },
+        // Error FFI converter
+        CoreException.ErrorHandler,
+    )
+    }
+
+    
+    @Throws(CoreException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `computerSshProbe`(`sshUrl`: kotlin.String) : kotlin.String {
+        return uniffiRustCallAsync(
+        callWithPointer { thisPtr ->
+            UniffiLib.INSTANCE.uniffi_grokbot_core_fn_method_core_computer_ssh_probe(
+                thisPtr,
+                FfiConverterString.lower(`sshUrl`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterString.lift(it) },
+        // Error FFI converter
+        CoreException.ErrorHandler,
+    )
+    }
+
+    
+    @Throws(CoreException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `computerType`(`text`: kotlin.String) {
+        return uniffiRustCallAsync(
+        callWithPointer { thisPtr ->
+            UniffiLib.INSTANCE.uniffi_grokbot_core_fn_method_core_computer_type(
+                thisPtr,
+                FfiConverterString.lower(`text`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_poll_void(future, callback, continuation) },
+        { future, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_complete_void(future, continuation) },
+        { future -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_free_void(future) },
+        // lift function
+        { Unit },
+        
+        // Error FFI converter
+        CoreException.ErrorHandler,
+    )
+    }
+
+    
+    @Throws(CoreException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `computerVncHello`(`vncUrl`: kotlin.String) : kotlin.String {
+        return uniffiRustCallAsync(
+        callWithPointer { thisPtr ->
+            UniffiLib.INSTANCE.uniffi_grokbot_core_fn_method_core_computer_vnc_hello(
+                thisPtr,
+                FfiConverterString.lower(`vncUrl`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterString.lift(it) },
+        // Error FFI converter
+        CoreException.ErrorHandler,
+    )
+    }
+
+    
+    @Throws(CoreException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
     override suspend fun `createChat`(`title`: kotlin.String, `agentId`: kotlin.String) : ChatInfo {
         return uniffiRustCallAsync(
         callWithPointer { thisPtr ->
@@ -1818,6 +2204,27 @@ open class Core: Disposable, AutoCloseable, CoreInterface
         { future -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_free_rust_buffer(future) },
         // lift function
         { FfiConverterTypeChatInfo.lift(it) },
+        // Error FFI converter
+        CoreException.ErrorHandler,
+    )
+    }
+
+    
+    @Throws(CoreException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `createRound`(`chatId`: kotlin.String, `topic`: kotlin.String, `botIds`: List<kotlin.String>, `maxSteps`: kotlin.UInt, `events`: RoundEvents) : RoundInfo {
+        return uniffiRustCallAsync(
+        callWithPointer { thisPtr ->
+            UniffiLib.INSTANCE.uniffi_grokbot_core_fn_method_core_create_round(
+                thisPtr,
+                FfiConverterString.lower(`chatId`),FfiConverterString.lower(`topic`),FfiConverterSequenceString.lower(`botIds`),FfiConverterUInt.lower(`maxSteps`),FfiConverterTypeRoundEvents.lower(`events`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterTypeRoundInfo.lift(it) },
         // Error FFI converter
         CoreException.ErrorHandler,
     )
@@ -1999,6 +2406,26 @@ open class Core: Disposable, AutoCloseable, CoreInterface
 
     
     @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `listRounds`(`chatId`: kotlin.String?) : List<RoundInfo> {
+        return uniffiRustCallAsync(
+        callWithPointer { thisPtr ->
+            UniffiLib.INSTANCE.uniffi_grokbot_core_fn_method_core_list_rounds(
+                thisPtr,
+                FfiConverterOptionalString.lower(`chatId`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterSequenceTypeRoundInfo.lift(it) },
+        // Error FFI converter
+        UniffiNullRustCallStatusErrorHandler,
+    )
+    }
+
+    
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
     override suspend fun `listTasks`(`chatId`: kotlin.String?) : List<TaskInfo> {
         return uniffiRustCallAsync(
         callWithPointer { thisPtr ->
@@ -2014,6 +2441,50 @@ open class Core: Disposable, AutoCloseable, CoreInterface
         { FfiConverterSequenceTypeTaskInfo.lift(it) },
         // Error FFI converter
         UniffiNullRustCallStatusErrorHandler,
+    )
+    }
+
+    
+    @Throws(CoreException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `pauseRound`(`roundId`: kotlin.String) {
+        return uniffiRustCallAsync(
+        callWithPointer { thisPtr ->
+            UniffiLib.INSTANCE.uniffi_grokbot_core_fn_method_core_pause_round(
+                thisPtr,
+                FfiConverterString.lower(`roundId`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_poll_void(future, callback, continuation) },
+        { future, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_complete_void(future, continuation) },
+        { future -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_free_void(future) },
+        // lift function
+        { Unit },
+        
+        // Error FFI converter
+        CoreException.ErrorHandler,
+    )
+    }
+
+    
+    @Throws(CoreException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `resumeRound`(`roundId`: kotlin.String) {
+        return uniffiRustCallAsync(
+        callWithPointer { thisPtr ->
+            UniffiLib.INSTANCE.uniffi_grokbot_core_fn_method_core_resume_round(
+                thisPtr,
+                FfiConverterString.lower(`roundId`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_poll_void(future, callback, continuation) },
+        { future, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_complete_void(future, continuation) },
+        { future -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_free_void(future) },
+        // lift function
+        { Unit },
+        
+        // Error FFI converter
+        CoreException.ErrorHandler,
     )
     }
 
@@ -2087,6 +2558,28 @@ open class Core: Disposable, AutoCloseable, CoreInterface
         { FfiConverterString.lift(it) },
         // Error FFI converter
         UniffiNullRustCallStatusErrorHandler,
+    )
+    }
+
+    
+    @Throws(CoreException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `stopRound`(`roundId`: kotlin.String) {
+        return uniffiRustCallAsync(
+        callWithPointer { thisPtr ->
+            UniffiLib.INSTANCE.uniffi_grokbot_core_fn_method_core_stop_round(
+                thisPtr,
+                FfiConverterString.lower(`roundId`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_poll_void(future, callback, continuation) },
+        { future, continuation -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_complete_void(future, continuation) },
+        { future -> UniffiLib.INSTANCE.ffi_grokbot_core_rust_future_free_void(future) },
+        // lift function
+        { Unit },
+        
+        // Error FFI converter
+        CoreException.ErrorHandler,
     )
     }
 
@@ -2422,6 +2915,117 @@ public object FfiConverterTypeModelRefInfo: FfiConverterRustBuffer<ModelRefInfo>
 
 
 
+data class RoundInfo (
+    var `id`: kotlin.String, 
+    var `chatId`: kotlin.String, 
+    var `topic`: kotlin.String, 
+    var `participants`: List<kotlin.String>, 
+    var `maxSteps`: kotlin.UInt, 
+    /**
+     * "idle" | "running" | "paused" | "done" | "failed"
+     */
+    var `status`: kotlin.String, 
+    var `stopReason`: kotlin.String?, 
+    var `messages`: List<RoundMessageInfo>, 
+    var `createdAt`: kotlin.String
+) {
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeRoundInfo: FfiConverterRustBuffer<RoundInfo> {
+    override fun read(buf: ByteBuffer): RoundInfo {
+        return RoundInfo(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterSequenceString.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterSequenceTypeRoundMessageInfo.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: RoundInfo) = (
+            FfiConverterString.allocationSize(value.`id`) +
+            FfiConverterString.allocationSize(value.`chatId`) +
+            FfiConverterString.allocationSize(value.`topic`) +
+            FfiConverterSequenceString.allocationSize(value.`participants`) +
+            FfiConverterUInt.allocationSize(value.`maxSteps`) +
+            FfiConverterString.allocationSize(value.`status`) +
+            FfiConverterOptionalString.allocationSize(value.`stopReason`) +
+            FfiConverterSequenceTypeRoundMessageInfo.allocationSize(value.`messages`) +
+            FfiConverterString.allocationSize(value.`createdAt`)
+    )
+
+    override fun write(value: RoundInfo, buf: ByteBuffer) {
+            FfiConverterString.write(value.`id`, buf)
+            FfiConverterString.write(value.`chatId`, buf)
+            FfiConverterString.write(value.`topic`, buf)
+            FfiConverterSequenceString.write(value.`participants`, buf)
+            FfiConverterUInt.write(value.`maxSteps`, buf)
+            FfiConverterString.write(value.`status`, buf)
+            FfiConverterOptionalString.write(value.`stopReason`, buf)
+            FfiConverterSequenceTypeRoundMessageInfo.write(value.`messages`, buf)
+            FfiConverterString.write(value.`createdAt`, buf)
+    }
+}
+
+
+
+data class RoundMessageInfo (
+    var `id`: kotlin.String, 
+    var `botId`: kotlin.String, 
+    var `botName`: kotlin.String, 
+    var `content`: kotlin.String, 
+    var `step`: kotlin.UInt, 
+    var `createdAt`: kotlin.String
+) {
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeRoundMessageInfo: FfiConverterRustBuffer<RoundMessageInfo> {
+    override fun read(buf: ByteBuffer): RoundMessageInfo {
+        return RoundMessageInfo(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: RoundMessageInfo) = (
+            FfiConverterString.allocationSize(value.`id`) +
+            FfiConverterString.allocationSize(value.`botId`) +
+            FfiConverterString.allocationSize(value.`botName`) +
+            FfiConverterString.allocationSize(value.`content`) +
+            FfiConverterUInt.allocationSize(value.`step`) +
+            FfiConverterString.allocationSize(value.`createdAt`)
+    )
+
+    override fun write(value: RoundMessageInfo, buf: ByteBuffer) {
+            FfiConverterString.write(value.`id`, buf)
+            FfiConverterString.write(value.`botId`, buf)
+            FfiConverterString.write(value.`botName`, buf)
+            FfiConverterString.write(value.`content`, buf)
+            FfiConverterUInt.write(value.`step`, buf)
+            FfiConverterString.write(value.`createdAt`, buf)
+    }
+}
+
+
+
 data class SearchResult (
     var `answer`: kotlin.String, 
     var `sources`: List<SearchSource>
@@ -2689,6 +3293,95 @@ public object FfiConverterTypeCoreError : FfiConverterRustBuffer<CoreException> 
     }
 
 }
+
+
+
+
+
+/**
+ * Колбэки раннунда в UI.
+ */
+public interface RoundEvents {
+    
+    fun `onRoundDelta`(`roundId`: kotlin.String, `botId`: kotlin.String, `text`: kotlin.String)
+    
+    fun `onRoundDone`(`roundId`: kotlin.String)
+    
+    fun `onRoundError`(`roundId`: kotlin.String, `message`: kotlin.String)
+    
+    companion object
+}
+
+
+
+// Put the implementation in an object so we don't pollute the top-level namespace
+internal object uniffiCallbackInterfaceRoundEvents {
+    internal object `onRoundDelta`: UniffiCallbackInterfaceRoundEventsMethod0 {
+        override fun callback(`uniffiHandle`: Long,`roundId`: RustBuffer.ByValue,`botId`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeRoundEvents.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`onRoundDelta`(
+                    FfiConverterString.lift(`roundId`),
+                    FfiConverterString.lift(`botId`),
+                    FfiConverterString.lift(`text`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
+    internal object `onRoundDone`: UniffiCallbackInterfaceRoundEventsMethod1 {
+        override fun callback(`uniffiHandle`: Long,`roundId`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeRoundEvents.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`onRoundDone`(
+                    FfiConverterString.lift(`roundId`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
+    internal object `onRoundError`: UniffiCallbackInterfaceRoundEventsMethod2 {
+        override fun callback(`uniffiHandle`: Long,`roundId`: RustBuffer.ByValue,`message`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeRoundEvents.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`onRoundError`(
+                    FfiConverterString.lift(`roundId`),
+                    FfiConverterString.lift(`message`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCall(uniffiCallStatus, makeCall, writeReturn)
+        }
+    }
+
+    internal object uniffiFree: UniffiCallbackInterfaceFree {
+        override fun callback(handle: Long) {
+            FfiConverterTypeRoundEvents.handleMap.remove(handle)
+        }
+    }
+
+    internal var vtable = UniffiVTableCallbackInterfaceRoundEvents.UniffiByValue(
+        `onRoundDelta`,
+        `onRoundDone`,
+        `onRoundError`,
+        uniffiFree,
+    )
+
+    // Registers the foreign callback with the Rust side.
+    // This method is generated for each callback interface.
+    internal fun register(lib: UniffiLib) {
+        lib.uniffi_grokbot_core_fn_init_callback_vtable_roundevents(vtable)
+    }
+}
+
+/**
+ * The ffiConverter which transforms the Callbacks in to handles to pass to Rust.
+ *
+ * @suppress
+ */
+public object FfiConverterTypeRoundEvents: FfiConverterCallbackInterface<RoundEvents>()
 
 
 
@@ -3040,6 +3733,62 @@ public object FfiConverterSequenceTypeMessageInfo: FfiConverterRustBuffer<List<M
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeMessageInfo.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeRoundInfo: FfiConverterRustBuffer<List<RoundInfo>> {
+    override fun read(buf: ByteBuffer): List<RoundInfo> {
+        val len = buf.getInt()
+        return List<RoundInfo>(len) {
+            FfiConverterTypeRoundInfo.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<RoundInfo>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeRoundInfo.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<RoundInfo>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeRoundInfo.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeRoundMessageInfo: FfiConverterRustBuffer<List<RoundMessageInfo>> {
+    override fun read(buf: ByteBuffer): List<RoundMessageInfo> {
+        val len = buf.getInt()
+        return List<RoundMessageInfo>(len) {
+            FfiConverterTypeRoundMessageInfo.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<RoundMessageInfo>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeRoundMessageInfo.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<RoundMessageInfo>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeRoundMessageInfo.write(it, buf)
         }
     }
 }

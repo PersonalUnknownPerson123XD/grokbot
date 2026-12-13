@@ -5,18 +5,14 @@
 
 ## 0. Инфраструктура и сборка
 
-- [ ] **T0.1** Починить `processDebugResources`: Termux aapt2 2.19 не грузит
-      современный `android.jar` (include-path). Варианты: (a) пропатчить
-      `resources.arsc`/`AndroidManifest.xml` внутри jar в старый формат;
-      (б) собрать фреймворк-include из legacy-платформы (platform-28);
-      (в) вынести линковку ресурсов на реальный aapt2 x86_64 через proot/qemu
-      (доп. проверка) — выбрать первый рабочий вариант, задокументировать в `tools/README.md`.
-- [ ] **T0.2** Скрипт `tools/build-apk.sh`: release-сборка, подпись debug/release
-      keystore (`keytool`), zipalign через apksigner, вывод `app-release.apk`.
-- [ ] **T0.3** `tools/build-rust.sh`: добавить `arm64-v8a` + (опц.) `armeabi-v7a`,
-      очистку `.so` от лишних символов, вывод размера.
-- [ ] **T0.4** Проверка 16KB-align нативных библиотек (Android 15+) — терминал.
-- [ ] **T0.5** `.gitignore` актуален; бинарники/чужие материалы не попадают в репозиторий.
+- [x] **T0.1** Починить `processDebugResources`. Решение: aapt2 от AGP (musl
+      static-PIE) запускается через proot+Alpine minirootfs
+      (`tools/bin/aapt2` → `android.aapt2FromMavenOverride`). APK собирается.
+- [~] **T0.2** `tools/build-apk.sh`: release-keystore + `app-release.apk` (осталось).
+- [~] **T0.3** `tools/build-rust.sh`: arm64-v8a ок; armeabi-v7a/стriп — осталось.
+- [ ] **T0.4** Проверка 16KB-align нативных библиотек (Android 15+).
+- [x] **T0.5** `.gitignore`: rev/, tools/sdk/, tools/bin/, target/ исключены;
+      сканер секретов чист (ключей/PAT в дереве нет).
 
 ## 1. Первый запуск (онбординг) — замена стартового окна Grok
 
