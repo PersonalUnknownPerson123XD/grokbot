@@ -50,12 +50,14 @@
       промптом, инструментами); агент ссылается на модели разных kind'ов.
 - [ ] **T3.3** Инструменты агента (tool-calling): web_search (turboseek), fetch_url,
       компьютер-агент (CDP/VNC/SSH), imagine (image), video, calculator, files.
-- [ ] **T3.4** Диалоги бот2бот: запуск ранунда двух+ агентов, транскрипт, модератор,
-      лимиты ходов; события в UI (T7).
+- [~] **T3.4** Диалоги бот2бот: ядро готово (`core/src/bot2bot.rs`: раннунд, пауза/стоп
+      через watch-канал, RoundEvents, FFI `create_round/list_rounds/pause/resume/stop`);
+      UI-экран в работе (T4.5).
 - [ ] **T3.5** Автоматизации: расписание (cron), триггеры (время/webhook/почта),
       раннер в ядре (tokio), история выполнений, webhook URL + секрет.
-- [ ] **T3.6** Компьютер-агент: абстракция транспорта `ComputerTransport`
-      (CDP/WebSocket, VNC/RFB, SSH); команда → скриншот/результат; поток статуса.
+- [~] **T3.6** Компьютер-агент: CDP-клиент готов (`core/src/computer.rs`:
+      navigate/screenshot/click/type); VNC — рукопожатие; SSH — пробa баннера.
+      Полный VNC-декодер кадров и SSH-транспорт — фаза 2/3.
 - [ ] **T3.7** Голос: STT-клиент (WebSocket, PCM-chunks) + TTS-клиент (SSE-аудио),
       состояния микрофона; сервис в foreground на Kotlin, мост в Rust.
 - [ ] **T3.8** Imagine: image gen/edit (модель kind=image), сохранение в галерею
@@ -86,9 +88,8 @@
       модератор), лента сообщений с цветовой дифференциацией ботов, стоп/пауза.
 - [ ] **T4.6** Автоматизации UI: список, редактор (триггер+действие+расписание),
       лог выполнения, вкл/выкл.
-- [ ] **T4.7** Компьютер-агент UI: подключение (URL CDP / VNC хост / SSH),
-      «рабочий стол» (покадровый поток скриншотов), ввод действий, лог шагов,
-      кнопка «остановить».
+- [x] **T4.7** Компьютер-агент UI: `ComputerAgentScreen.kt` (CDP/VNC/SSH, скриншоты
+      из base64, клик/ввод, лог шагов).
 - [ ] **T4.8** Голос UI: режим разговора (WaveBars, push-to-talk, выбор голоса/
       личности), субтитры поверх.
 - [ ] **T4.9** Imagine UI: промпт → сетка результатов, референсы, edit-инструменты
@@ -109,19 +110,18 @@
 
 ## 6. Документация фич (`features/`)
 
-- [ ] **T6.1** `features/README.md` — индекс и легенда.
-- [ ] **T6.2** `features/architecture.md` — слои, потоки данных, FFI-мост.
-- [ ] **T6.3** `features/chat.md` — чат: реализация + отображение (стороона Grok → наша).
-- [ ] **T6.4** `features/bots.md` — полный каталог фич ботов Grok → наши (см. T7).
-- [ ] **T6.5** `features/bot2bot.md` — раннуды ботов: реализация + отображение.
-- [ ] **T6.6** `features/automations.md` — автоматизации/расписания/триггеры.
-- [ ] **T6.7** `features/voice.md` — голос: STT/TTS, личности голоса.
-- [ ] **T6.8** `features/imagine.md` — изображения + видео.
-- [ ] **T6.9** `features/computer-agent.md` — CDP/VNC/SSH: реализация + отображение.
-- [ ] **T6.10** `features/memory.md`, `features/customize.md`, `features/projects.md`.
-- [ ] **T6.11** `features/endpoints.md` — модель эндпоинтов и типы моделей.
-- [ ] **T6.12** `features/security.md` — хранение ключей (Keystore/EncryptedFile),
-      что НЕ реализуем (аккаунты/платежи Grok).
+- [x] **T6.1** `features/README.md` — индекс и легенда.
+- [x] **T6.2** `features/architecture.md` — слои, потоки данных, FFI-мост.
+- [x] **T6.3** `features/chat.md` — чат.
+- [x] **T6.4** `features/bots.md` — каталог фич ботов (23 раздела, 1297 строк).
+- [x] **T6.5** `features/bot2bot.md`.
+- [x] **T6.6** `features/automations.md`.
+- [x] **T6.7** `features/voice.md`.
+- [x] **T6.8** `features/imagine.md`.
+- [x] **T6.9** `features/computer-agent.md`.
+- [x] **T6.10** `features/memory.md`, `features/customize.md`, `features/projects.md`.
+- [x] **T6.11** `features/endpoints.md`.
+- [x] **T6.12** `features/security.md`.
 
 ## 7. Каталог фич ботов из реверса Grok (детали)
 
