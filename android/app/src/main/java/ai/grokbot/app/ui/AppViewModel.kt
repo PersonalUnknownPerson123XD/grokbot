@@ -289,4 +289,24 @@ class AppViewModel(private val repo: CoreRepository) : ViewModel() {
             onResult(json)
         }
     }
+
+    // ---------- Бот2бот ----------
+    val roundInfos: MutableStateFlow<List<uniffi.grokbot_core.RoundInfo>> = MutableStateFlow(emptyList())
+    fun refreshRounds(chatId: String? = activeChatId) {
+        viewModelScope.launch {
+            try { roundInfos.value = repo.listRounds(chatId) } catch (_: Throwable) {}
+        }
+    }
+    fun createRound(topic: String, botIds: List<String>, maxSteps: UInt, events: uniffi.grokbot_core.RoundEvents) {
+        val chatId = activeChatId ?: return
+        viewModelScope.launch {
+            try {
+                repo.createRound(chatId, topic, botIds, maxSteps, events)
+                refreshRounds()
+            } catch (e: Throwable) { (error as MutableStateFlow).value = e.toUserMessage() }
+        }
+    }
+    fun pauseRound(id: String) { viewModelScope.launch { try { repo.pauseRound(id); refreshRounds() } catch (_: Throwable) {} } }
+    fun resumeRound(id: String) { viewModelScope.launch { try { repo.resumeRound(id); refreshRounds() } catch (_: Throwable) {} } }
+    fun stopRound(id: String) { viewModelScope.launch { try { repo.stopRound(id); refreshRounds() } catch (_: Throwable) {} } }
 }

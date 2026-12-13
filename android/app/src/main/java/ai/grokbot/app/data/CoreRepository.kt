@@ -88,4 +88,21 @@ class CoreRepository(val core: Core) {
     suspend fun computerVncHello(url: String) = core.computerVncHello(url)
 
     suspend fun computerSshProbe(url: String) = core.computerSshProbe(url)
+
+    // --- Раннунды бот2бот ---
+    suspend fun listRounds(chatId: String?) = core.listRounds(chatId)
+
+    suspend fun createRound(
+        chatId: String,
+        topic: String,
+        botIds: List<String>,
+        maxSteps: UInt,
+        events: uniffi.grokbot_core.RoundEvents,
+    ) = core.createRound(chatId, topic, botIds, maxSteps, events)
+
+    suspend fun pauseRound(id: String) = core.pauseRound(id)
+
+    suspend fun resumeRound(id: String) = core.resumeRound(id)
+
+    suspend fun stopRound(id: String) = core.stopRound(id)
 }

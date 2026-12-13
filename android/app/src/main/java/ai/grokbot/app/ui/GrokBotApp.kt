@@ -1,7 +1,9 @@
 package ai.grokbot.app.ui
 
 import ai.grokbot.app.ui.screens.AskScreen
+import ai.grokbot.app.ui.screens.Bot2BotScreen
 import ai.grokbot.app.ui.screens.BuildScreen
+import ai.grokbot.app.ui.screens.ComputerAgentScreen
 import ai.grokbot.app.ui.screens.EndpointsScreen
 import ai.grokbot.app.ui.screens.HistoryScreen
 import ai.grokbot.app.ui.screens.ImagineScreen
@@ -15,6 +17,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cloud
+import androidx.compose.material.icons.filled.DesktopWindows
+import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Settings
@@ -43,6 +47,8 @@ private data class DrawerItem(val label: String, val icon: ImageVector)
 
 private val drawerItems = listOf(
     DrawerItem("История", Icons.Filled.History),
+    DrawerItem("Бот2бот", Icons.Filled.Forum),
+    DrawerItem("Компьютер-агент", Icons.Filled.DesktopWindows),
     DrawerItem("Агенты", Icons.Filled.Memory),
     DrawerItem("Эндпоинты", Icons.Filled.Cloud),
     DrawerItem("Автоматизации", Icons.Filled.Autorenew),
@@ -115,6 +121,8 @@ fun GrokBotApp(vm: AppViewModel) {
                             drawerScreen = null
                             tab = 0
                         })
+                        "Бот2бот" -> Bot2BotScreen(vm, onBack = { drawerScreen = null })
+                        "Компьютер-агент" -> ComputerAgentScreen(vm, onBack = { drawerScreen = null })
                         "Агенты" -> BuildScreen(vm)
                         "Эндпоинты" -> EndpointsScreen(vm)
                         "Кастомизация" -> SettingsScreen(vm)
